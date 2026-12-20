@@ -1,0 +1,13 @@
+{
+  "name": "Shaikh Enterprises",
+  "short_name": "Shaikh Ent.",
+  "description": "Sign boards, LED boards, radium letters, name plates and flex printing in Vijayapura.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#171713",
+  "theme_color": "#171713",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "images/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

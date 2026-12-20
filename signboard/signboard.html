@@ -1,0 +1,214 @@
+<!doctype html>
+<!--
+  Shaikh Enterprises shop board — 10 ft × 3 ft (ratio 10:3).
+  Designed at 1800 × 540 px; prints at full size as a vector PDF (see README).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shaikh Enterprises — shop board 10 × 3 ft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@600;700;800&display=swap">
+<style>
+  :root {
+    --red: #d42a24;
+    --red-deep: #9e1914;
+    --radium: #ffd23f;
+    --ink: #171713;
+    --paper: #fbf5e8;
+  }
+
+  @page {
+    size: 120in 36in; /* 10 ft × 3 ft */
+    margin: 0;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: #555;
+  }
+
+  @media print {
+    html { zoom: 6.4; } /* 1800 px design → 120 in at 96 px/in */
+    html, body { background: none; }
+  }
+
+  .board {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto auto;
+    width: 1800px;
+    height: 540px;
+    overflow: hidden;
+    background:
+      radial-gradient(70% 120% at 22% 0%, rgb(255 255 255 / 0.10), transparent 60%),
+      linear-gradient(180deg, var(--red) 0%, #c4231e 60%, var(--red-deep) 100%);
+    color: #fff;
+    font-family: Manrope, system-ui, sans-serif;
+  }
+
+  /* Thin white keyline inset from the edge, like a painted border. */
+  .board::after {
+    position: absolute;
+    inset: 14px;
+    content: "";
+    border: 3px solid rgb(255 255 255 / 0.85);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  /* --- Main panel ------------------------------------------------------- */
+  .main {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    padding: 30px 70px 16px;
+  }
+
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 272px;
+    height: 272px;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow:
+      0 0 0 8px var(--radium),
+      0 0 0 13px var(--ink),
+      0 14px 28px rgb(0 0 0 / 0.35);
+  }
+
+  .mark span {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-style: italic;
+    font-size: 258px;
+    line-height: 1;
+    color: var(--red);
+    transform: translate(-4px, 10px);
+  }
+
+  .name {
+    font-weight: 800;
+    font-size: 156px;
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow:
+      0 5px 0 var(--red-deep),
+      0 12px 22px rgb(0 0 0 / 0.3);
+  }
+
+  .name .second {
+    display: block;
+    color: var(--radium);
+  }
+
+  .tagline {
+    margin-top: 14px;
+    font-family: "Instrument Serif", Georgia, serif;
+    font-style: italic;
+    font-size: 52px;
+    line-height: 1;
+    color: var(--paper);
+  }
+
+  /* --- Services strip --------------------------------------------------- */
+  .services {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 14px;
+    padding: 13px 44px;
+    background: var(--radium);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 20.5px;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .services i {
+    font-style: normal;
+    color: var(--red);
+    font-size: 14px;
+    padding-inline: 4px;
+  }
+
+  /* --- Contact bar ------------------------------------------------------ */
+  .contact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 14px 14px;
+    padding: 14px 44px 16px;
+    background: var(--ink);
+    border-radius: 0 0 6px 6px;
+  }
+
+  .address {
+    font-weight: 600;
+    font-size: 25px;
+    letter-spacing: 0.01em;
+    color: #f1ede4;
+  }
+
+  .address b {
+    color: var(--radium);
+    font-weight: 800;
+  }
+
+  .phone {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-weight: 800;
+    font-size: 46px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--radium);
+  }
+
+  .phone svg {
+    width: 38px;
+    height: 38px;
+  }
+</style>
+</head>
+<body>
+  <div class="board">
+    <div class="main">
+      <div class="mark" aria-hidden="true"><span>S</span></div>
+      <div>
+        <div class="name">Shaikh <span class="second">Enterprises</span></div>
+        <div class="tagline">Sign boards · LED boards · Radium · Flex printing</div>
+      </div>
+    </div>
+
+    <div class="services">
+      <span>Sign Boards</span><i>◆</i>
+      <span>Radium Letters</span><i>◆</i>
+      <span>Name Plates</span><i>◆</i>
+      <span>Shop Boards</span><i>◆</i>
+      <span>Customized Boards</span><i>◆</i>
+      <span>Flex Boards</span><i>◆</i>
+      <span>LED Boards</span><i>◆</i>
+      <span>Flex Banner Printing</span>
+    </div>
+
+    <div class="contact">
+      <div class="address"><b>Shaikh Complex,</b> Bus Stand–Meenakshi Chowk Rd, Shahu Nagar, Vijayapura</div>
+      <div class="phone">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>
+        92422 31494
+      </div>
+    </div>
+  </div>
+</body>
+</html>
