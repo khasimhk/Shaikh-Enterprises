@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# Replace SITE_URL with the live address once the subdomain is chosen (see README.md).
+# The sitemap address is filled in by set-site-url.sh (see README.md).
 Sitemap: SITE_URL/sitemap.xml

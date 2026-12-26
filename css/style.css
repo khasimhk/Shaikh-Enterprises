@@ -3001,3 +3001,8 @@ body.nav-open {
     left: 6%;
   }
 }
+
+/* The tilted visiting card stuck out past the screen edge on phones and widened the page. */
+.on-radium {
+  overflow-x: clip;
+}
